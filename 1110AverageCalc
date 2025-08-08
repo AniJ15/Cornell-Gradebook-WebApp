@@ -1,0 +1,71 @@
+class CS4820GradeCalculator:
+    def __init__(self):
+        # Define grade components and their max points
+        self.components = {
+            'Midterm 1': {'max': 100, 'weight': 15},
+            'Midterm 2': {'max': 100, 'weight': 15},
+            'Final': {'max': 100, 'weight': 30},
+            'Assignment 1': {'max': 10, 'weight': 3},
+            'Assignment 2': {'max': 50, 'weight': 3},
+            'Assignment 3': {'max': 100, 'weight': 4},
+            'Assignment 4': {'max': 100, 'weight': 7},
+            'Assignment 5': {'max': 50, 'weight': 3},
+            'Assignment 6': {'max': 100, 'weight': 8},
+            'Assignment 7': {'max': 100, 'weight': 10},
+            'Class Participation': {'max': 8, 'weight': 2}
+        }
+
+    def get_user_scores(self):
+        """Get scores from user input for each component"""
+        scores = {}
+        print("\nEnter your scores for each component:")
+        
+        for component, info in self.components.items():
+            max_points = info['max']
+            while True:
+                try:
+                    score = float(input(f"{component}: __/{max_points}: "))
+                    if 0 <= score <= max_points:
+                        # Convert to percentage
+                        scores[component] = (score / max_points) * 100
+                        break
+                    else:
+                        print(f"Please enter a score between 0 and {max_points}")
+                except ValueError:
+                    print("Please enter a valid number")
+
+        return scores
+
+    def calculate_final_grade(self, scores):
+        """Calculate weighted average final grade"""
+        weighted_sum = 0
+        
+        for component, score in scores.items():
+            weight = self.components[component]['weight']
+            weighted_sum += (score * weight) / 100
+        
+        return weighted_sum
+
+def main():
+    calculator = CS4820GradeCalculator()
+    
+    print("Welcome to the CS4820 Grade Calculator!")
+    print("\nGrade Breakdown:")
+    for component, info in calculator.components.items():
+        print(f"{component}: {info['weight']}%")
+    
+    scores = calculator.get_user_scores()
+    final_grade = calculator.calculate_final_grade(scores)
+    
+    print("\nResults:")
+    print("-" * 50)
+    print("Component Breakdown:")
+    for component, score in scores.items():
+        weight = calculator.components[component]['weight']
+        weighted_score = (score * weight) / 100
+        print(f"{component}: {score:.2f}% × {weight}% = {weighted_score:.2f} points")
+    print("-" * 50)
+    print(f"Final Grade: {final_grade:.2f}%")
+
+if __name__ == "__main__":
+    main()

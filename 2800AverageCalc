@@ -1,0 +1,155 @@
+class GradeCalculator:
+    def __init__(self):
+        # Define grade components and their max points
+        self.attendance_max = 28
+        self.discussion_max = 14
+        self.homework_points = {
+            f"Homework {i}": points for i, points in enumerate([
+                30, 50, 44, 42, 42, 51, 44, 52, 55, 44, 44
+            ], 1)
+        }
+        self.quiz1_max = 46
+        self.midterm1_max = 46
+        self.midterm2_max = 46
+        self.final_max = 80
+
+        # Define weights
+        self.weights = {
+            'Attendance': 3,
+            'Discussion': 5,
+            'Homework': 25,
+            'Quiz 1': 6,
+            'Midterm 1': 6,
+            'Midterm 2': 20,
+            'Final': 35
+        }
+
+    def get_user_scores(self):
+        """Get scores from user input for each component"""
+        scores = {}
+        print("\nEnter your scores for each component:")
+        
+        # Attendance
+        while True:
+            try:
+                score = float(input(f"Attendance: __/{self.attendance_max}: "))
+                if 0 <= score <= self.attendance_max:
+                    scores['Attendance'] = (score / self.attendance_max) * 100
+                    break
+                else:
+                    print(f"Please enter a score between 0 and {self.attendance_max}")
+            except ValueError:
+                print("Please enter a valid number")
+
+        # Discussion Attendance
+        while True:
+            try:
+                score = float(input(f"Discussion Attendance: __/{self.discussion_max}: "))
+                if 0 <= score <= self.discussion_max:
+                    scores['Discussion'] = (score / self.discussion_max) * 100
+                    break
+                else:
+                    print(f"Please enter a score between 0 and {self.discussion_max}")
+            except ValueError:
+                print("Please enter a valid number")
+
+        # Homeworks
+        homework_scores = []
+        for hw, max_points in self.homework_points.items():
+            while True:
+                try:
+                    score = float(input(f"{hw}: __/{max_points}: "))
+                    if 0 <= score <= max_points:
+                        homework_scores.append((score / max_points) * 100)
+                        break
+                    else:
+                        print(f"Please enter a score between 0 and {max_points}")
+                except ValueError:
+                    print("Please enter a valid number")
+        
+        # Calculate average homework score
+        scores['Homework'] = sum(homework_scores) / len(homework_scores)
+
+        # Quiz 1
+        while True:
+            try:
+                score = float(input(f"Quiz 1: __/{self.quiz1_max}: "))
+                if 0 <= score <= self.quiz1_max:
+                    scores['Quiz 1'] = (score / self.quiz1_max) * 100
+                    break
+                else:
+                    print(f"Please enter a score between 0 and {self.quiz1_max}")
+            except ValueError:
+                print("Please enter a valid number")
+
+        # Midterm 1
+        while True:
+            try:
+                score = float(input(f"Midterm 1: __/{self.midterm1_max}: "))
+                if 0 <= score <= self.midterm1_max:
+                    scores['Midterm 1'] = (score / self.midterm1_max) * 100
+                    break
+                else:
+                    print(f"Please enter a score between 0 and {self.midterm1_max}")
+            except ValueError:
+                print("Please enter a valid number")
+
+        # Midterm 2
+        while True:
+            try:
+                score = float(input(f"Midterm 2: __/{self.midterm2_max}: "))
+                if 0 <= score <= self.midterm2_max:
+                    scores['Midterm 2'] = (score / self.midterm2_max) * 100
+                    break
+                else:
+                    print(f"Please enter a score between 0 and {self.midterm2_max}")
+            except ValueError:
+                print("Please enter a valid number")
+
+        # Final
+        while True:
+            try:
+                score = float(input(f"Final: __/{self.final_max}: "))
+                if 0 <= score <= self.final_max:
+                    scores['Final'] = (score / self.final_max) * 100
+                    break
+                else:
+                    print(f"Please enter a score between 0 and {self.final_max}")
+            except ValueError:
+                print("Please enter a valid number")
+
+        return scores
+
+    def calculate_final_grade(self, scores):
+        """Calculate weighted average final grade"""
+        weighted_sum = 0
+        
+        for component, score in scores.items():
+            weight = self.weights[component]
+            weighted_sum += (score * weight) / 100
+        
+        return weighted_sum
+
+def main():
+    calculator = GradeCalculator()
+    
+    print("Welcome to the Grade Calculator!")
+    print("\nGrade Breakdown:")
+    for component, weight in calculator.weights.items():
+        print(f"{component}: {weight}%")
+    
+    scores = calculator.get_user_scores()
+    final_grade = calculator.calculate_final_grade(scores)
+    
+    print("\nResults:")
+    print("-" * 40)
+    print("Component Breakdown:")
+    for component, score in scores.items():
+        weight = calculator.weights[component]
+        weighted_score = (score * weight) / 100
+        print(f"{component}: {score:.2f}% × {weight}% = {weighted_score:.2f} points")
+    print("-" * 40)
+    print(f"Final Grade: {final_grade:.2f}%")
+
+if __name__ == "__main__":
+    main()
